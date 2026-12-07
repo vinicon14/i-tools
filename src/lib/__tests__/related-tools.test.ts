@@ -33,7 +33,8 @@ describe("Related tools validation", () => {
       "baixar-video-tiktok", 
       "baixar-video-instagram",
       "qr",
-      "meu-cep"
+      "meu-cep",
+      "calculadora-de-idade",
     ];
     
     for (const slug of localizedSlugs) {

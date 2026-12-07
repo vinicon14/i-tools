@@ -1,8 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
+  calculateAge,
   calculatePercentage,
+  calendarSpan,
+  dateDifference,
+  DateToolError,
   formatJson,
   generatePassword,
+  parseCalendarDate,
   passwordGroups,
   textStats,
 } from "./everyday-tools";
@@ -70,5 +75,92 @@ describe("percentages", () => {
   });
   it("rejects nonfinite results", () => {
     expect(() => calculatePercentage("portion", Infinity, 2)).toThrow();
+  });
+});
+
+const date = (value: string) => parseCalendarDate(value);
+
+describe("calendar age and date difference", () => {
+  it("counts calendar years, months and days", () => {
+    expect(calendarSpan(date("2000-01-15"), date("2026-12-07"))).toEqual({
+      years: 26,
+      months: 10,
+      days: 22,
+      totalDays: 9823,
+    });
+  });
+  it("borrows across shorter months instead of assuming 30 days", () => {
+    expect(calendarSpan(date("1990-01-31"), date("1990-03-01"))).toMatchObject({
+      years: 0,
+      months: 1,
+      days: 1,
+      totalDays: 29,
+    });
+    expect(calendarSpan(date("2024-01-31"), date("2024-03-01"))).toMatchObject({
+      years: 0,
+      months: 1,
+      days: 1,
+    });
+    expect(calendarSpan(date("2024-01-31"), date("2024-03-31"))).toMatchObject({
+      years: 0,
+      months: 2,
+      days: 0,
+    });
+  });
+  it("clamps a leap-day anniversary to the last valid day", () => {
+    expect(calculateAge(date("2020-02-29"), date("2021-02-28"))).toMatchObject({
+      years: 1,
+      months: 0,
+      days: 0,
+    });
+    expect(calculateAge(date("2020-02-29"), date("2021-03-01"))).toMatchObject({
+      years: 1,
+      months: 0,
+      days: 1,
+    });
+  });
+  it("counts whole days across leap and common years", () => {
+    expect(calendarSpan(date("2023-01-01"), date("2024-01-01")).totalDays).toBe(365);
+    expect(calendarSpan(date("2024-01-01"), date("2025-01-01")).totalDays).toBe(366);
+    expect(calendarSpan(date("2024-01-01"), date("2024-01-31")).totalDays).toBe(30);
+    expect(calendarSpan(date("2023-12-31"), date("2024-01-01"))).toMatchObject({
+      years: 0,
+      months: 0,
+      days: 1,
+      totalDays: 1,
+    });
+  });
+  it("rejects dates that are not on the calendar", () => {
+    for (const value of [
+      "2021-02-29",
+      "1900-02-29",
+      "2024-04-31",
+      "2024-00-10",
+      "2024-13-01",
+      "2024-1-01",
+    ]) {
+      expect(() => parseCalendarDate(value)).toThrow(DateToolError);
+    }
+    expect(parseCalendarDate("2000-02-29")).toEqual({ year: 2000, month: 2, day: 29 });
+  });
+  it("rejects a birth date after the reference date", () => {
+    expect(() => calculateAge(date("2026-12-08"), date("2026-12-07"))).toThrow(DateToolError);
+    try {
+      calculateAge(date("2026-12-08"), date("2026-12-07"));
+    } catch (error) {
+      expect(error).toBeInstanceOf(DateToolError);
+      expect((error as DateToolError).code).toBe("birth-after-reference");
+    }
+  });
+  it("reports the same span when the later date is entered first", () => {
+    const forward = dateDifference(date("2020-01-10"), date("2024-06-15"));
+    const reverse = dateDifference(date("2024-06-15"), date("2020-01-10"));
+    expect(forward.order).toBe("forward");
+    expect(reverse.order).toBe("reverse");
+    expect(reverse.span).toEqual(forward.span);
+    expect(dateDifference(date("2024-06-15"), date("2024-06-15"))).toEqual({
+      span: { years: 0, months: 0, days: 0, totalDays: 0 },
+      order: "same",
+    });
   });
 });

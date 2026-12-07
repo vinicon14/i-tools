@@ -143,6 +143,10 @@ export const translations: Record<LanguageCode, Omit<Translations, 'lang'>> = {
         name: "Gerador de paletas",
         summary: "Combinações de cores com códigos HEX e RGB.",
       },
+      "calculadora-de-idade": {
+        name: "Calculadora de idade e diferença entre datas",
+        summary: "Idade exata em anos, meses e dias, ou o intervalo entre duas datas.",
+      },
       cronometro: {
         name: "Cronômetro e timer",
         summary: "Contagem regressiva e pomodoro no navegador.",
@@ -266,6 +270,10 @@ export const translations: Record<LanguageCode, Omit<Translations, 'lang'>> = {
       "paleta-de-cores": {
         name: "Color Palette Generator",
         summary: "Color combinations with HEX and RGB codes.",
+      },
+      "calculadora-de-idade": {
+        name: "Age and date difference calculator",
+        summary: "Exact age in years, months and days, or the span between two dates.",
       },
       cronometro: {
         name: "Stopwatch and Timer",
@@ -391,6 +399,10 @@ export const translations: Record<LanguageCode, Omit<Translations, 'lang'>> = {
         name: "Generador de Paletas",
         summary: "Combinaciones de colores con códigos HEX y RGB.",
       },
+      "calculadora-de-idade": {
+        name: "Calculadora de edad y diferencia entre fechas",
+        summary: "Edad exacta en años, meses y días, o el intervalo entre dos fechas.",
+      },
       cronometro: {
         name: "Cronómetro y Temporizador",
         summary: "Cuenta regresiva y pomodoro en tu navegador.",
@@ -514,6 +526,10 @@ export const translations: Record<LanguageCode, Omit<Translations, 'lang'>> = {
       "paleta-de-cores": {
         name: "Générateur de Palettes",
         summary: "Combinaisons de couleurs avec codes HEX et RGB.",
+      },
+      "calculadora-de-idade": {
+        name: "Calculateur d'âge et d'écart entre dates",
+        summary: "Âge exact en années, mois et jours, ou l'intervalle entre deux dates.",
       },
       cronometro: {
         name: "Chronomètre et Minuteur",
@@ -639,6 +655,10 @@ export const translations: Record<LanguageCode, Omit<Translations, 'lang'>> = {
         name: "Palettengenerator",
         summary: "Farbkombinationen mit HEX- und RGB-Codes.",
       },
+      "calculadora-de-idade": {
+        name: "Alters- und Datumsrechner",
+        summary: "Genaues Alter in Jahren, Monaten und Tagen oder der Abstand zweier Daten.",
+      },
       cronometro: {
         name: "Stoppuhr und Timer",
         summary: "Countdown und Pomodoro in Ihrem Browser.",
@@ -762,6 +782,10 @@ export const translations: Record<LanguageCode, Omit<Translations, 'lang'>> = {
       "paleta-de-cores": {
         name: "Generatore di Palette",
         summary: "Combinazioni di colori con codici HEX e RGB.",
+      },
+      "calculadora-de-idade": {
+        name: "Calcolatore di età e differenza tra date",
+        summary: "Età esatta in anni, mesi e giorni, o l'intervallo tra due date.",
       },
       cronometro: {
         name: "Cronometro e Timer",
@@ -887,6 +911,10 @@ export const translations: Record<LanguageCode, Omit<Translations, 'lang'>> = {
         name: "Palet Generator",
         summary: "Kleurencombinaties met HEX- en RGB-codes.",
       },
+      "calculadora-de-idade": {
+        name: "Leeftijd- en datumverschilcalculator",
+        summary: "Exacte leeftijd in jaren, maanden en dagen, of het verschil tussen twee datums.",
+      },
       cronometro: {
         name: "Stopwatch en Timer",
         summary: "Aftellen en pomodoro in je browser.",
@@ -1010,6 +1038,10 @@ export const translations: Record<LanguageCode, Omit<Translations, 'lang'>> = {
       "paleta-de-cores": {
         name: "Generator Palet",
         summary: "Kombinacje kolorów z kodami HEX i RGB.",
+      },
+      "calculadora-de-idade": {
+        name: "Kalkulator wieku i różnicy dat",
+        summary: "Dokładny wiek w latach, miesiącach i dniach albo odstęp między dwiema datami.",
       },
       cronometro: {
         name: "Stoper i Timer",
@@ -1135,6 +1167,10 @@ export const translations: Record<LanguageCode, Omit<Translations, 'lang'>> = {
         name: "Генератор Палитр",
         summary: "Цветовые комбинации с кодами HEX и RGB.",
       },
+      "calculadora-de-idade": {
+        name: "Калькулятор возраста и разницы дат",
+        summary: "Точный возраст в годах, месяцах и днях или интервал между двумя датами.",
+      },
       cronometro: {
         name: "Секундомер и Таймер",
         summary: "Обратный отсчет и помодоро в вашем браузере.",
@@ -1258,6 +1294,10 @@ export const translations: Record<LanguageCode, Omit<Translations, 'lang'>> = {
       "paleta-de-cores": {
         name: "Генератор Палітр",
         summary: "Колірні комбінації з кодами HEX та RGB.",
+      },
+      "calculadora-de-idade": {
+        name: "Калькулятор віку та різниці дат",
+        summary: "Точний вік у роках, місяцях і днях або інтервал між двома датами.",
       },
       cronometro: {
         name: "Секундомір та Таймер",
@@ -1383,6 +1423,10 @@ export const translations: Record<LanguageCode, Omit<Translations, 'lang'>> = {
         name: "Palet Oluşturucu",
         summary: "HEX ve RGB kodları ile renk kombinasyonları.",
       },
+      "calculadora-de-idade": {
+        name: "Yaş ve tarih farkı hesaplayıcı",
+        summary: "Tam yaş yıl, ay ve gün olarak veya iki tarih arasındaki süre.",
+      },
       cronometro: {
         name: "Kronometre ve Zamanlayıcı",
         summary: "Tarayıcınızda geri sayım ve pomodoro.",
@@ -1506,6 +1550,10 @@ export const translations: Record<LanguageCode, Omit<Translations, 'lang'>> = {
       "paleta-de-cores": {
         name: "مولد اللوحات",
         summary: "مجموعات ألوان مع أكواد HEX و RGB.",
+      },
+      "calculadora-de-idade": {
+        name: "حاسبة العمر والفرق بين التواريخ",
+        summary: "العمر الدقيق بالسنوات والأشهر والأيام، أو المدة بين تاريخين.",
       },
       cronometro: {
         name: "ساعة التوقيت والمؤقت",
@@ -1631,6 +1679,10 @@ export const translations: Record<LanguageCode, Omit<Translations, 'lang'>> = {
         name: "पैलेट जेनरेटर",
         summary: "HEX और RGB कोड के साथ रंग संयोजन।",
       },
+      "calculadora-de-idade": {
+        name: "आयु और तारीख अंतर कैलकुलेटर",
+        summary: "सटीक आयु वर्षों, महीनों और दिनों में, या दो तारीखों के बीच का अंतर।",
+      },
       cronometro: {
         name: "स्टॉपवॉच और टाइमर",
         summary: "आपके ब्राउज़र में काउंटडाउन और पोमोडोरो।",
@@ -1754,6 +1806,10 @@ export const translations: Record<LanguageCode, Omit<Translations, 'lang'>> = {
       "paleta-de-cores": {
         name: "Generator Palet",
         summary: "Kombinasi warna dengan kode HEX dan RGB.",
+      },
+      "calculadora-de-idade": {
+        name: "Kalkulator usia dan selisih tanggal",
+        summary: "Usia pasti dalam tahun, bulan, dan hari, atau jarak antara dua tanggal.",
       },
       cronometro: {
         name: "Stopwatch dan Timer",
@@ -1879,6 +1935,10 @@ export const translations: Record<LanguageCode, Omit<Translations, 'lang'>> = {
         name: "パレットジェネレーター",
         summary: "HEXおよびRGBコードによる色の組み合わせ。",
       },
+      "calculadora-de-idade": {
+        name: "年齢と日付差の計算機",
+        summary: "満年齢と2つの日付の差を、年・月・日で計算します。",
+      },
       cronometro: {
         name: "ストップウォッチとタイマー",
         summary: "ブラウザでカウントダウンとポモドーロ。",
@@ -2002,6 +2062,10 @@ export const translations: Record<LanguageCode, Omit<Translations, 'lang'>> = {
       "paleta-de-cores": {
         name: "팔레트 생성기",
         summary: "HEX 및 RGB 코드로 색상 조합.",
+      },
+      "calculadora-de-idade": {
+        name: "나이와 날짜 차이 계산기",
+        summary: "정확한 나이와 두 날짜의 차이를 년, 개월, 일로 계산합니다.",
       },
       cronometro: {
         name: "스톱워치 및 타이머",
@@ -2127,6 +2191,10 @@ export const translations: Record<LanguageCode, Omit<Translations, 'lang'>> = {
         name: "调色板生成器",
         summary: "带有HEX和RGB代码的颜色组合。",
       },
+      "calculadora-de-idade": {
+        name: "年龄与日期差计算器",
+        summary: "按年、月、日计算确切年龄，或两个日期之间的间隔。",
+      },
       cronometro: {
         name: "秒表和计时器",
         summary: "在浏览器中倒计时和番茄钟。",
@@ -2250,6 +2318,10 @@ export const translations: Record<LanguageCode, Omit<Translations, 'lang'>> = {
       "paleta-de-cores": {
         name: "Trình Tạo Bảng màu",
         summary: "Kết hợp màu với mã HEX và RGB.",
+      },
+      "calculadora-de-idade": {
+        name: "Máy tính tuổi và khoảng cách ngày",
+        summary: "Tuổi chính xác theo năm, tháng và ngày, hoặc khoảng cách giữa hai ngày.",
       },
       cronometro: {
         name: "Đồng hồ bấm giờ và Hẹn giờ",

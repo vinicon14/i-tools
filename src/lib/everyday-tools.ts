@@ -66,3 +66,98 @@ export function calculatePercentage(mode: PercentageMode, first: number, second:
   if (!Number.isFinite(result)) throw new Error("Os valores excedem o limite de cálculo.");
   return result;
 }
+
+export type CalendarDate = { year: number; month: number; day: number };
+
+export type CalendarSpan = {
+  years: number;
+  months: number;
+  days: number;
+  totalDays: number;
+};
+
+export type DateOrder = "same" | "forward" | "reverse";
+
+export type DateToolErrorCode = "invalid-date" | "birth-after-reference";
+
+export class DateToolError extends Error {
+  readonly code: DateToolErrorCode;
+
+  constructor(code: DateToolErrorCode) {
+    super(code);
+    this.name = "DateToolError";
+    this.code = code;
+  }
+}
+
+const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+export function daysInMonth(year: number, month: number): number {
+  return new Date(Date.UTC(year, month, 0)).getUTCDate();
+}
+
+function utcDayNumber(date: CalendarDate): number {
+  return Date.UTC(date.year, date.month - 1, date.day) / 86_400_000;
+}
+
+function compareCalendarDates(a: CalendarDate, b: CalendarDate): number {
+  if (a.year !== b.year) return a.year - b.year;
+  if (a.month !== b.month) return a.month - b.month;
+  return a.day - b.day;
+}
+
+/** Moves a calendar date by whole months, clamping the day to the target month. */
+function shiftMonths(date: CalendarDate, months: number): CalendarDate {
+  const index = date.year * 12 + (date.month - 1) + months;
+  const year = Math.floor(index / 12);
+  const month = (index % 12) + 1;
+  return { year, month, day: Math.min(date.day, daysInMonth(year, month)) };
+}
+
+export function parseCalendarDate(value: string): CalendarDate {
+  const match = ISO_DATE.exec(value.trim());
+  if (!match) throw new DateToolError("invalid-date");
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (year < 1 || month < 1 || month > 12 || day < 1 || day > daysInMonth(year, month)) {
+    throw new DateToolError("invalid-date");
+  }
+  return { year, month, day };
+}
+
+export function todayCalendarDate(now: Date = new Date()): CalendarDate {
+  return { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() };
+}
+
+/** Calendar years, months and days from `from` to `to`, plus the total day count. */
+export function calendarSpan(from: CalendarDate, to: CalendarDate): CalendarSpan {
+  if (compareCalendarDates(to, from) < 0) throw new DateToolError("invalid-date");
+  let years = to.year - from.year;
+  if (compareCalendarDates(to, shiftMonths(from, years * 12)) < 0) years -= 1;
+  const afterYears = shiftMonths(from, years * 12);
+  let months = (to.year - afterYears.year) * 12 + (to.month - afterYears.month);
+  if (compareCalendarDates(to, shiftMonths(afterYears, months)) < 0) months -= 1;
+  const afterMonths = shiftMonths(afterYears, months);
+  return {
+    years,
+    months,
+    days: utcDayNumber(to) - utcDayNumber(afterMonths),
+    totalDays: utcDayNumber(to) - utcDayNumber(from),
+  };
+}
+
+export function calculateAge(birth: CalendarDate, asOf: CalendarDate): CalendarSpan {
+  if (compareCalendarDates(asOf, birth) < 0) throw new DateToolError("birth-after-reference");
+  return calendarSpan(birth, asOf);
+}
+
+export function dateDifference(
+  start: CalendarDate,
+  end: CalendarDate,
+): { span: CalendarSpan; order: DateOrder } {
+  const order = compareCalendarDates(start, end);
+  if (order === 0) return { span: calendarSpan(start, end), order: "same" };
+  if (order < 0) return { span: calendarSpan(start, end), order: "forward" };
+  return { span: calendarSpan(end, start), order: "reverse" };
+}

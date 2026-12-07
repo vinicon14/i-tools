@@ -2,6 +2,7 @@ import {
   Bot,
   Braces,
   Calculator,
+  CalendarDays,
   FileText,
   FileType2,
   Image,
@@ -312,6 +313,34 @@ export const tools: Tool[] = [
     icon: Percent,
     status: "live",
     keywords: ["porcentagem", "desconto", "calcular"],
+  },
+  {
+    slug: "calculadora-de-idade",
+    localized: true,
+    seo: {
+      title: "Calculadora de idade e diferença entre datas — i-Tools",
+      description:
+        "Calcule a idade exata em anos, meses e dias, ou o intervalo entre duas datas. Grátis no navegador, sem cadastro e sem enviar suas datas.",
+      context:
+        "A idade exata conta anos, meses e dias de calendário entre o nascimento e hoje, ou até outra data escolhida. Meses têm quantidades diferentes de dias e fevereiro muda nos anos bissextos; o cálculo segue o calendário, sem tratar todo mês como 30 dias. A diferença entre datas também mostra o total de dias corridos. As datas ficam no seu navegador e não são armazenadas.",
+    },
+    name: "Calculadora de idade e diferença entre datas",
+    summary: "Idade exata em anos, meses e dias, ou o intervalo entre duas datas.",
+    category: "calculadoras",
+    icon: CalendarDays,
+    status: "live",
+    featured: false,
+    keywords: [
+      "idade",
+      "data",
+      "nascimento",
+      "diferença",
+      "anos",
+      "meses",
+      "dias",
+      "aniversário",
+      "age",
+    ],
   },
   {
     slug: "paleta-de-cores",

@@ -14,4 +14,20 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("serves the age calculator on its own path in every public language prefix", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/calculadora-de-idade").at(-1)?.routeId).toBe(
+      "/calculadora-de-idade",
+    );
+    expect(router.matchRoutes("/en/calculadora-de-idade").at(-1)?.routeId).toBe(
+      "/$lang/calculadora-de-idade",
+    );
+    expect(router.matchRoutes("/ja/calculadora-de-idade").at(-1)?.routeId).toBe(
+      "/$lang/calculadora-de-idade",
+    );
+    expect(router.matchRoutes("/pt/calculadora-de-idade").at(-1)?.routeId).toBe(
+      "/$lang/calculadora-de-idade",
+    );
+  });
 });

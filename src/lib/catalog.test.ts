@@ -8,7 +8,7 @@ describe("catalog", () => {
   it("every tool belongs to an existing category", () => {
     for (const t of tools) expect(categories.some((c) => c.slug === t.category)).toBe(true);
   });
-  it("marks all sixteen implemented tools live", () => {
+  it("marks all seventeen implemented tools live", () => {
     expect(
       tools
         .filter((t) => t.status === "live")
@@ -18,6 +18,7 @@ describe("catalog", () => {
       "baixar-video-instagram",
       "baixar-video-tiktok",
       "baixar-video-youtube",
+      "calculadora-de-idade",
       "comprimir-imagem",
       "contador-de-palavras",
       "cronometro",
@@ -43,6 +44,9 @@ describe("catalog", () => {
   it("marks tools with equivalent localized pages", () => {
     expect(getTool("qr")?.localized).toBe(true);
     expect(getTool("meu-cep")?.localized).toBe(true);
+    expect(getTool("calculadora-de-idade")?.localized).toBe(true);
+    expect(getTool("calculadora-de-idade")?.featured).toBe(false);
+    expect(getTool("calculadora-de-idade")?.status).toBe("live");
     for (const slug of ["baixar-video-youtube", "baixar-video-tiktok", "baixar-video-instagram"]) {
       expect(getTool(slug)?.localized).toBe(true);
     }

@@ -106,6 +106,8 @@ export function ToolLayout({
   toolName,
   categoryName,
   translations,
+  context,
+  aboutHeading,
 }: {
   slug: string;
   intro: string;
@@ -119,6 +121,9 @@ export function ToolLayout({
     faq: string;
     alsoIn: string;
   };
+  /** Explanatory copy for this language. Portuguese pages fall back to the catalog. */
+  context?: string;
+  aboutHeading?: string;
 }) {
   const tool = getTool(slug);
   if (!tool) return null;
@@ -135,6 +140,8 @@ export function ToolLayout({
   
   const displayToolName = toolName || tool.name;
   const displayCategoryName = categoryName || category.name;
+  const aboutText = context ?? ((!lang || lang === "pt") ? tool.seo?.context : undefined);
+  const aboutTitle = aboutHeading ?? `Sobre ${displayToolName}`;
   
   return (
     <PageShell>
@@ -165,10 +172,10 @@ export function ToolLayout({
       <div className="mt-16">
         <AdSlot />
       </div>
-      {(!lang || lang === "pt") && tool.seo && (
+      {aboutText && (
         <section aria-labelledby="sobre-ferramenta" className="mx-auto max-w-3xl px-4 pt-16 sm:px-6">
-          <h2 id="sobre-ferramenta" className="text-3xl">Sobre {displayToolName}</h2>
-          <p className="mt-5 text-base leading-relaxed text-muted-foreground">{tool.seo.context}</p>
+          <h2 id="sobre-ferramenta" className="text-3xl">{aboutTitle}</h2>
+          <p className="mt-5 text-base leading-relaxed text-muted-foreground">{aboutText}</p>
         </section>
       )}
       {faq.length > 0 && (

@@ -14,6 +14,7 @@ import { Route as ToolRouteImport } from './routes/$tool'
 import { Route as BaixarVideoInstagramRouteImport } from './routes/baixar-video-instagram'
 import { Route as BaixarVideoTiktokRouteImport } from './routes/baixar-video-tiktok'
 import { Route as BaixarVideoYoutubeRouteImport } from './routes/baixar-video-youtube'
+import { Route as CalculadoraDeIdadeRouteImport } from './routes/calculadora-de-idade'
 import { Route as ComprimirImagemRouteImport } from './routes/comprimir-imagem'
 import { Route as ContadorDePalavrasRouteImport } from './routes/contador-de-palavras'
 import { Route as ContatoRouteImport } from './routes/contato'
@@ -33,6 +34,7 @@ import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as TermosRouteImport } from './routes/termos'
 import { Route as LangIndexRouteImport } from './routes/$lang.index'
 import { Route as LangToolRouteImport } from './routes/$lang.$tool'
+import { Route as LangCalculadoraDeIdadeRouteImport } from './routes/$lang.calculadora-de-idade'
 import { Route as LangMeuCepRouteImport } from './routes/$lang.meu-cep'
 import { Route as AdmIndexRouteImport } from './routes/adm/index'
 import { Route as AdmCountriesRouteImport } from './routes/adm/countries'
@@ -73,6 +75,11 @@ const BaixarVideoTiktokRoute = BaixarVideoTiktokRouteImport.update({
 const BaixarVideoYoutubeRoute = BaixarVideoYoutubeRouteImport.update({
   id: '/baixar-video-youtube',
   path: '/baixar-video-youtube',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalculadoraDeIdadeRoute = CalculadoraDeIdadeRouteImport.update({
+  id: '/calculadora-de-idade',
+  path: '/calculadora-de-idade',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComprimirImagemRoute = ComprimirImagemRouteImport.update({
@@ -170,6 +177,11 @@ const LangToolRoute = LangToolRouteImport.update({
   path: '/$lang/$tool',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LangCalculadoraDeIdadeRoute = LangCalculadoraDeIdadeRouteImport.update({
+  id: '/$lang/calculadora-de-idade',
+  path: '/$lang/calculadora-de-idade',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LangMeuCepRoute = LangMeuCepRouteImport.update({
   id: '/$lang/meu-cep',
   path: '/$lang/meu-cep',
@@ -257,6 +269,7 @@ export interface FileRoutesByFullPath {
   '/baixar-video-instagram': typeof BaixarVideoInstagramRoute
   '/baixar-video-tiktok': typeof BaixarVideoTiktokRoute
   '/baixar-video-youtube': typeof BaixarVideoYoutubeRoute
+  '/calculadora-de-idade': typeof CalculadoraDeIdadeRoute
   '/comprimir-imagem': typeof ComprimirImagemRoute
   '/contador-de-palavras': typeof ContadorDePalavrasRoute
   '/contato': typeof ContatoRoute
@@ -275,6 +288,7 @@ export interface FileRoutesByFullPath {
   '/sobre': typeof SobreRoute
   '/termos': typeof TermosRoute
   '/$lang/$tool': typeof LangToolRoute
+  '/$lang/calculadora-de-idade': typeof LangCalculadoraDeIdadeRoute
   '/$lang/meu-cep': typeof LangMeuCepRoute
   '/adm/countries': typeof AdmCountriesRoute
   '/adm/dashboard': typeof AdmDashboardRoute
@@ -299,6 +313,7 @@ export interface FileRoutesByTo {
   '/baixar-video-instagram': typeof BaixarVideoInstagramRoute
   '/baixar-video-tiktok': typeof BaixarVideoTiktokRoute
   '/baixar-video-youtube': typeof BaixarVideoYoutubeRoute
+  '/calculadora-de-idade': typeof CalculadoraDeIdadeRoute
   '/comprimir-imagem': typeof ComprimirImagemRoute
   '/contador-de-palavras': typeof ContadorDePalavrasRoute
   '/contato': typeof ContatoRoute
@@ -317,6 +332,7 @@ export interface FileRoutesByTo {
   '/sobre': typeof SobreRoute
   '/termos': typeof TermosRoute
   '/$lang/$tool': typeof LangToolRoute
+  '/$lang/calculadora-de-idade': typeof LangCalculadoraDeIdadeRoute
   '/$lang/meu-cep': typeof LangMeuCepRoute
   '/adm/countries': typeof AdmCountriesRoute
   '/adm/dashboard': typeof AdmDashboardRoute
@@ -342,6 +358,7 @@ export interface FileRoutesById {
   '/baixar-video-instagram': typeof BaixarVideoInstagramRoute
   '/baixar-video-tiktok': typeof BaixarVideoTiktokRoute
   '/baixar-video-youtube': typeof BaixarVideoYoutubeRoute
+  '/calculadora-de-idade': typeof CalculadoraDeIdadeRoute
   '/comprimir-imagem': typeof ComprimirImagemRoute
   '/contador-de-palavras': typeof ContadorDePalavrasRoute
   '/contato': typeof ContatoRoute
@@ -360,6 +377,7 @@ export interface FileRoutesById {
   '/sobre': typeof SobreRoute
   '/termos': typeof TermosRoute
   '/$lang/$tool': typeof LangToolRoute
+  '/$lang/calculadora-de-idade': typeof LangCalculadoraDeIdadeRoute
   '/$lang/meu-cep': typeof LangMeuCepRoute
   '/adm/countries': typeof AdmCountriesRoute
   '/adm/dashboard': typeof AdmDashboardRoute
@@ -386,6 +404,7 @@ export interface FileRouteTypes {
     | '/baixar-video-instagram'
     | '/baixar-video-tiktok'
     | '/baixar-video-youtube'
+    | '/calculadora-de-idade'
     | '/comprimir-imagem'
     | '/contador-de-palavras'
     | '/contato'
@@ -404,6 +423,7 @@ export interface FileRouteTypes {
     | '/sobre'
     | '/termos'
     | '/$lang/$tool'
+    | '/$lang/calculadora-de-idade'
     | '/$lang/meu-cep'
     | '/adm/countries'
     | '/adm/dashboard'
@@ -428,6 +448,7 @@ export interface FileRouteTypes {
     | '/baixar-video-instagram'
     | '/baixar-video-tiktok'
     | '/baixar-video-youtube'
+    | '/calculadora-de-idade'
     | '/comprimir-imagem'
     | '/contador-de-palavras'
     | '/contato'
@@ -446,6 +467,7 @@ export interface FileRouteTypes {
     | '/sobre'
     | '/termos'
     | '/$lang/$tool'
+    | '/$lang/calculadora-de-idade'
     | '/$lang/meu-cep'
     | '/adm/countries'
     | '/adm/dashboard'
@@ -470,6 +492,7 @@ export interface FileRouteTypes {
     | '/baixar-video-instagram'
     | '/baixar-video-tiktok'
     | '/baixar-video-youtube'
+    | '/calculadora-de-idade'
     | '/comprimir-imagem'
     | '/contador-de-palavras'
     | '/contato'
@@ -488,6 +511,7 @@ export interface FileRouteTypes {
     | '/sobre'
     | '/termos'
     | '/$lang/$tool'
+    | '/$lang/calculadora-de-idade'
     | '/$lang/meu-cep'
     | '/adm/countries'
     | '/adm/dashboard'
@@ -513,6 +537,7 @@ export interface RootRouteChildren {
   BaixarVideoInstagramRoute: typeof BaixarVideoInstagramRoute
   BaixarVideoTiktokRoute: typeof BaixarVideoTiktokRoute
   BaixarVideoYoutubeRoute: typeof BaixarVideoYoutubeRoute
+  CalculadoraDeIdadeRoute: typeof CalculadoraDeIdadeRoute
   ComprimirImagemRoute: typeof ComprimirImagemRoute
   ContadorDePalavrasRoute: typeof ContadorDePalavrasRoute
   ContatoRoute: typeof ContatoRoute
@@ -531,6 +556,7 @@ export interface RootRouteChildren {
   SobreRoute: typeof SobreRoute
   TermosRoute: typeof TermosRoute
   LangToolRoute: typeof LangToolRoute
+  LangCalculadoraDeIdadeRoute: typeof LangCalculadoraDeIdadeRoute
   LangMeuCepRoute: typeof LangMeuCepRoute
   AdmCountriesRoute: typeof AdmCountriesRoute
   AdmDashboardRoute: typeof AdmDashboardRoute
@@ -585,6 +611,13 @@ declare module '@tanstack/react-router' {
       path: '/baixar-video-youtube'
       fullPath: '/baixar-video-youtube'
       preLoaderRoute: typeof BaixarVideoYoutubeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calculadora-de-idade': {
+      id: '/calculadora-de-idade'
+      path: '/calculadora-de-idade'
+      fullPath: '/calculadora-de-idade'
+      preLoaderRoute: typeof CalculadoraDeIdadeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/comprimir-imagem': {
@@ -720,6 +753,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangToolRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang/calculadora-de-idade': {
+      id: '/$lang/calculadora-de-idade'
+      path: '/$lang/calculadora-de-idade'
+      fullPath: '/$lang/calculadora-de-idade'
+      preLoaderRoute: typeof LangCalculadoraDeIdadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$lang/meu-cep': {
       id: '/$lang/meu-cep'
       path: '/$lang/meu-cep'
@@ -841,6 +881,7 @@ const rootRouteChildren: RootRouteChildren = {
   BaixarVideoInstagramRoute: BaixarVideoInstagramRoute,
   BaixarVideoTiktokRoute: BaixarVideoTiktokRoute,
   BaixarVideoYoutubeRoute: BaixarVideoYoutubeRoute,
+  CalculadoraDeIdadeRoute: CalculadoraDeIdadeRoute,
   ComprimirImagemRoute: ComprimirImagemRoute,
   ContadorDePalavrasRoute: ContadorDePalavrasRoute,
   ContatoRoute: ContatoRoute,
@@ -859,6 +900,7 @@ const rootRouteChildren: RootRouteChildren = {
   SobreRoute: SobreRoute,
   TermosRoute: TermosRoute,
   LangToolRoute: LangToolRoute,
+  LangCalculadoraDeIdadeRoute: LangCalculadoraDeIdadeRoute,
   LangMeuCepRoute: LangMeuCepRoute,
   AdmCountriesRoute: AdmCountriesRoute,
   AdmDashboardRoute: AdmDashboardRoute,

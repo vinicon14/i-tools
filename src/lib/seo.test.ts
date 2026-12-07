@@ -79,6 +79,7 @@ describe("multilingual SEO locales", () => {
     const languages = LANGUAGES.map((language) => language.code);
     expect(getPageLanguages("/qr")).toEqual(languages);
     expect(getPageLanguages("/meu-cep")).toEqual(languages);
+    expect(getPageLanguages("/calculadora-de-idade")).toEqual(languages);
     expect(getHrefLangLinks("/qr")).toContainEqual({
       rel: "alternate",
       hrefLang: "en-US",
@@ -106,8 +107,14 @@ describe("multilingual SEO locales", () => {
     expect(pt["@type"]).toBe("WebSite");
     expect(pt.inLanguage).toBe("pt-BR");
     expect(pt.url).toBe("https://i-tools.shop/");
-    expect(pt.potentialAction.target.urlTemplate).toBe("https://i-tools.shop/?q={search_term_string}");
-    expect(pt.publisher).toEqual({ "@type": "Organization", name: "i-Tools", url: "https://i-tools.shop" });
+    expect(pt.potentialAction.target.urlTemplate).toBe(
+      "https://i-tools.shop/?q={search_term_string}",
+    );
+    expect(pt.publisher).toEqual({
+      "@type": "Organization",
+      name: "i-Tools",
+      url: "https://i-tools.shop",
+    });
 
     const ja = websiteJsonLd("ja", "i-Tools", "無料オンラインツール");
     expect(ja.inLanguage).toBe("ja-JP");

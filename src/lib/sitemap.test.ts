@@ -33,10 +33,18 @@ describe("public tool sitemap", () => {
       expect(xml).toContain(
         `<loc>${SITE_ORIGIN}${getPathWithLang("/meu-cep", language.code)}</loc>`,
       );
+      expect(xml).toContain(
+        `<loc>${SITE_ORIGIN}${getPathWithLang("/calculadora-de-idade", language.code)}</loc>`,
+      );
     }
     expect(getPageLanguages("/qr")).toHaveLength(18);
     expect(xml).toContain(`<loc>${SITE_ORIGIN}/en/qr</loc>`);
-    expect(xml).toContain(`<xhtml:link rel="alternate" hreflang="en-US" href="${SITE_ORIGIN}/en/qr" />`);
+    expect(xml).toContain(
+      `<xhtml:link rel="alternate" hreflang="en-US" href="${SITE_ORIGIN}/en/qr" />`,
+    );
+    expect(xml).toContain(
+      `<xhtml:link rel="alternate" hreflang="ja-JP" href="${SITE_ORIGIN}/ja/calculadora-de-idade" />`,
+    );
     expect(xml).not.toContain(`<loc>${SITE_ORIGIN}/en/json</loc>`);
     expect(xml).not.toContain(`<loc>${SITE_ORIGIN}/en/sobre</loc>`);
   });
@@ -50,9 +58,7 @@ describe("blog sitemap entries", () => {
         staticPaths: ["/blog"],
         includeTools: false,
         includeCategories: false,
-        blogPosts: [
-          { path: "/blog/exemplo", lastmod: "2026-11-11" },
-        ],
+        blogPosts: [{ path: "/blog/exemplo", lastmod: "2026-11-11" }],
       }),
     );
     expect(xml).toContain(`<loc>${SITE_ORIGIN}/blog</loc>`);
